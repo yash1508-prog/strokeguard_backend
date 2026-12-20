@@ -85,15 +85,15 @@ def train_and_load():
     if not os.path.exists(DATA_PATH):
         raise RuntimeError(f"Dataset not found: {DATA_PATH}")
 
-            df = pd.read_csv(DATA_PATH)
-        required = set([c for c in FEATURES if c != "residence_type"] + ["Residence_type", "stroke"])
-        missing = required - set(df.columns)
-        if missing:
-            raise RuntimeError(f"Dataset is missing columns: {sorted(missing)}")
+    df = pd.read_csv(DATA_PATH)
+    required = set([c for c in FEATURES if c != "residence_type"] + ["Residence_type", "stroke"])
+    missing = required - set(df.columns)
+    if missing:
+        raise RuntimeError(f"Dataset is missing columns: {sorted(missing)}")
 
-        source_cols = [c for c in FEATURES if c != "residence_type"] + ["stroke"]
-        df = df[source_cols].copy()
-        df["residence_type"] = pd.read_csv(DATA_PATH, usecols=["Residence_type"])["Residence_type"]
+    source_cols = [c for c in FEATURES if c != "residence_type"] + ["stroke"]
+    df = df[source_cols].copy()
+    df["residence_type"] = pd.read_csv(DATA_PATH, usecols=["Residence_type"])["Residence_type"]
     df["age"] = pd.to_numeric(df["age"], errors="coerce")
     df["avg_glucose_level"] = pd.to_numeric(df["avg_glucose_level"], errors="coerce")
     df["bmi"] = pd.to_numeric(df["bmi"], errors="coerce")

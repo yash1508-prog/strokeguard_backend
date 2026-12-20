@@ -86,7 +86,7 @@ def train_and_load():
         raise RuntimeError(f"Dataset not found: {DATA_PATH}")
 
     df = pd.read_csv(DATA_PATH)
-    required = set(FEATURES + ["stroke"])
+   required = set([c for c in FEATURES if c != "residence_type"] + ["Residence_type", "stroke"])
     missing = required - set(df.columns)
     if missing:
         raise RuntimeError(f"Dataset is missing columns: {sorted(missing)}")
